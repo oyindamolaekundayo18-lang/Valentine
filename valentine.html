@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+  body {
+    background: linear-gradient(#ffe0ea, #fff);
+    font-family: "Comic Sans MS", "Arial Rounded MT Bold", cursive;
+    text-align: center;
+    margin: 0;
+    padding: 30px 15px;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: #ff4d6d;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+  }
+
+  img {
+    width: 70%;
+    max-width: 260px;
+    margin: 20px auto;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .heart-btn {
+    width: 120px;
+    height: 110px;
+    background-color: #ff8fab;
+    position: relative;
+    transform: rotate(-45deg);
+    cursor: pointer;
+    border: none;
+  }
+
+  .heart-btn::before,
+  .heart-btn::after {
+    content: "";
+    width: 120px;
+    height: 110px;
+    background-color: inherit;
+    border-radius: 50%;
+    position: absolute;
+  }
+
+  .heart-btn::before {
+    top: -60px;
+    left: 0;
+  }
+
+  .heart-btn::after {
+    left: 60px;
+    top: 0;
+  }
+
+  .heart-text {
+    position: absolute;
+    transform: rotate(45deg);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    width: 100%;
+    text-align: center;
+    top: 40px;
+    left: 10px;
+    pointer-events: none;
+  }
+
+  #love {
+    display: none;
+    font-size: 3.2rem;
+    color: #ff2f6e;
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+    animation: pulse 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💕</h1>
+
+<img src="https://upload.wikimedia.org/wikipedia/en/5/53/Snoopy_Peanuts.png" alt="Snoopy holding a heart">
+
+<div class="buttons">
+  <button class="heart-btn" onclick="choose()">
+    <div class="heart-text">Yes 💗</div>
+  </button>
+
+  <button class="heart-btn" style="background:#ff4d6d" onclick="choose()">
+    <div class="heart-text">Super yesss 💘</div>
+  </button>
+</div>
+
+<div id="love">I LOVE YOU 💖</div>
+
+<audio id="song">
+  <source src="https://files.catbox.moe/9qz9qv.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function choose() {
+  document.querySelector('.buttons').style.display = 'none';
+  document.querySelector('h1').style.display = 'none';
+  document.getElementById('love').style.display = 'block';
+
+  explodeHearts();
+  startFloatingHearts();
+
+  const song = document.getElementById("song");
+  song.volume = 0.6;
+  song.play();
+}
+
+function explodeHearts() {
+  for (let i = 0; i < 35; i++) {
+    createHeart(Math.random() * window.innerWidth, window.innerHeight * 0.6);
+  }
+}
+
+function startFloatingHearts() {
+  setInterval(() => {
+    createHeart(Math.random() * window.innerWidth, window.innerHeight);
+  }, 300);
+}
+
+function createHeart(x, y) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💗";
+  heart.style.left = x + "px";
+  heart.style.bottom = "-20px";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+</script>
+
+</body>
+</html>
